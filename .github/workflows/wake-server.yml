@@ -1,0 +1,15 @@
+name: Wake Server
+
+on:
+  schedule:
+    # 11:56 PM IST = 18:26 UTC
+    - cron: "26 18 * * *"
+  workflow_dispatch: # manual trigger option
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl Wake Endpoint
+        run: |
+          curl -s -X GET https://sunny-bd-mis.onrender.com/wake
